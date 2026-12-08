@@ -13,7 +13,7 @@ export default async function Page() {
     <>
       <PageHead title="Organograma" trail={[{ label: 'Início', href: '/' }, { label: 'Secretaria', href: '/secretaria' }, { label: 'Organograma' }]} lead="Navegue pela hierarquia da Secretaria: arraste para mover, use o zoom e clique em um setor para ver detalhes. Use “Expandir tudo” para abrir toda a estrutura." />
       <div className="su-container su-stack" style={{ paddingTop: 'var(--space-8)' }}>
-        {st.demo_mode !== '1' && <Alert tone="warning" icon={<Icon name="info" />} title="Estrutura em validação">Os nomes dos setores seguem a estrutura geral de uma secretaria de saúde e estão sujeitos à confirmação oficial.</Alert>}
+        {st.demo_mode !== '1' && <Alert tone="info" icon={<Icon name="info" />} title="Base oficial">Estrutura baseada na Lei Municipal nº 4.418/2021 e nos atos oficiais publicados no Diário Oficial da Prefeitura de Ubatuba (2026). Setores sem titular exibem indicação de pendência ou vacância.</Alert>}
         {roots.length ? <OrgChart roots={roots.map(plain)} /> : <p>O organograma ainda não foi cadastrado.</p>}
       </div>
     </>

@@ -141,9 +141,9 @@ test('formulário de contato: erro, anti-spam e sucesso', async ({ page }) => {
 
 test('organograma: expandir, zoom e PDF', async ({ page }) => {
   await page.goto('/secretaria/organograma');
-  await expect(page.getByText('Departamento de Vigilância em Saúde')).toBeVisible();
+  await expect(page.getByText('Diretoria de Vigilância em Saúde')).toBeVisible();
   await expect(page.getByText('Vigilância Sanitária')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Ver tudo' }).click();
+  await page.getByRole('button', { name: 'Expandir tudo' }).click();
   await expect(page.getByText('Vigilância Sanitária')).toBeVisible();
   await page.getByRole('button', { name: 'Aumentar zoom' }).click();
   await expect(page.getByRole('button', { name: /Zoom 110%/ })).toBeVisible();

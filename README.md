@@ -16,12 +16,10 @@ Painel: `/admin` (login com `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`; troque a
 
 ## Conteúdo oficial x pendente
 
-Nenhum endereço, telefone, responsável ou coordenada foi inventado. A semente traz apenas estrutura (categorias, tipos de serviço,
-setores genéricos do organograma, campanhas nacionais, calendário nacional de vacinação com fonte). Todo dado oficial ausente aparece no
-portal como **“Informação pendente de confirmação oficial”**. O mapa só exibe unidades cuja coordenada foi marcada como *verificada* no painel.
+Os dados pré-carregados por `npm run db:seed` são **dados oficiais reais** da Secretaria Municipal de Saúde de Ubatuba (49 unidades/serviços, endereços, telefones, horários, CNES, organograma, chefias e canais oficiais de contato, levantados no Portal da Prefeitura, Diário Oficial de 2026 e CNES/DataSUS). Campos ainda sem confirmação oficial (como gerentes individuais de UBS, encarregado LGPD ou coordenadas de mapa não verificadas) permanecem vazios e aparecem no portal como **“Informação pendente de confirmação oficial”**. O mapa só exibe unidades cuja coordenada foi marcada como *verificada* no painel.
 
-## Demonstração
-`npm run db:seed:demo` cria dados **fictícios** (unidades, responsáveis, notícias, campanhas, contatos) e liga o aviso “Ambiente de demonstração”. Imagens: veja [`docs/PROMPTS-IMAGENS.md`](docs/PROMPTS-IMAGENS.md) — salve em `demo-images/` e rode o comando de novo. Para desligar o aviso, esvazie `demo_mode` em *Configurações*.
+## Imagens e notícias oficiais
+`npm run db:seed:demo` importa as imagens locais de `demo-images/` (veja [`docs/PROMPTS-IMAGENS.md`](docs/PROMPTS-IMAGENS.md)) e publica notícias e orientações oficiais de 2025–2026 da Secretaria Municipal de Saúde de Ubatuba, sem criar dados fictícios e com `demo_mode` desativado.
 
 ## Scripts
 

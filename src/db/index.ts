@@ -4,13 +4,17 @@ import * as schema from './schema';
 
 const globalForDb = globalThis as unknown as { __pool?: Pool };
 
+const connectionString = process.env.DATABASE_URL ?? 'postgres://portal:portal@localhost:5432/portal';
+const needsSsl = /supabase\.(co|com)|sslmode=require|pooler\.supabase/i.test(connectionString);
+
 const pool =
   globalForDb.__pool ??
   new Pool({
-    connectionString: process.env.DATABASE_URL ?? 'postgres://portal:portal@localhost:5432/portal',
-    max: 10,
+    connectionString,
+    max: needsSsl ? 5 : 10,
+    ssl: needsSsl ? { rejectUnauthorized: false } : undefined,
   });
-if (process.env.NODE_ENV !== 'production') globalForDb.__pool = pool;
+globalForDb.__pool = pool;
 
 export const db = drizzle(pool, { schema });
 export { schema };

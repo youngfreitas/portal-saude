@@ -36,7 +36,7 @@ export async function GET() {
   };
   roots.forEach((r) => walk(r, 0));
 
-  doc.font('body').fontSize(8).fillColor('#63707c').text(`Gerado em ${new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}. Estrutura sujeita à confirmação oficial.`, 50, doc.page.height - 60, { width: doc.page.width - 100 });
+  doc.font('body').fontSize(8).fillColor('#63707c').text(`Gerado em ${new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}. Fonte: Lei Municipal nº 4.418/2021 e atos oficiais da Prefeitura de Ubatuba.`, 50, doc.page.height - 60, { width: doc.page.width - 100 });
   doc.end();
   const buf = await done;
   return new Response(new Uint8Array(buf), { headers: { 'Content-Type': 'application/pdf', 'Content-Disposition': 'inline; filename="organograma-saude-ubatuba.pdf"', 'Cache-Control': 'public, max-age=300' } });

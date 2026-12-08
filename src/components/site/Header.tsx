@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Brandmark, Button, Drawer, Icon, Input } from '@/components/ds';
@@ -15,6 +15,15 @@ export function Header({ prefeituraUrl, ombudsmanUrl }: { prefeituraUrl: string;
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 110);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const search = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const q = String(new FormData(e.currentTarget).get('q') ?? '').trim();
@@ -22,29 +31,31 @@ export function Header({ prefeituraUrl, ombudsmanUrl }: { prefeituraUrl: string;
     router.push(q ? `/busca?q=${encodeURIComponent(q)}` : '/busca');
   };
   return (
-    <header>
-      <div className="su-topbar">
-        <div className="su-container su-topbar__in">
-          <a href={prefeituraUrl || 'https://www.ubatuba.sp.gov.br'} target="_blank" rel="noopener noreferrer"><span className="su-topbar__label">Portal da Prefeitura Municipal de Ubatuba</span><span className="su-sr-only">(abre em nova aba)</span></a>
-          <div className="su-topbar__tools">
-            <A11yTools />
-            <Link href={ombudsmanUrl && /^https?:/.test(ombudsmanUrl) ? ombudsmanUrl : '/contatos#ouvidoria'}>Ouvidoria</Link>
+    <>
+      <header>
+        <div className="su-topbar">
+          <div className="su-container su-topbar__in">
+            <a href={prefeituraUrl || 'https://www.ubatuba.sp.gov.br'} target="_blank" rel="noopener noreferrer"><span className="su-topbar__label">Portal da Prefeitura Municipal de Ubatuba</span><span className="su-sr-only">(abre em nova aba)</span></a>
+            <div className="su-topbar__tools">
+              <A11yTools />
+              <Link href={ombudsmanUrl && /^https?:/.test(ombudsmanUrl) ? ombudsmanUrl : '/contatos#ouvidoria'}>Ouvidoria</Link>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="su-band">
-        <div className="su-container su-band__in">
-          <Brandmark size={56} href="/" />
-          <div className="su-band__actions">
-            <form role="search" onSubmit={search} className="su-search su-search--desktop">
-              <label htmlFor="busca-topo" className="su-sr-only">Buscar no portal</label>
-              <Input id="busca-topo" name="q" type="search" placeholder="Buscar no portal" icon={<Icon name="search" size="sm" />} />
-            </form>
-            <Button size="sm" href="/contatos"><Icon name="message-square" size="sm" /><span className="su-hide-sm">Fale conosco</span></Button>
+        <div className="su-band">
+          <div className="su-container su-band__in">
+            <Brandmark size={56} href="/" />
+            <div className="su-band__actions">
+              <form role="search" onSubmit={search} className="su-search su-search--desktop">
+                <label htmlFor="busca-topo" className="su-sr-only">Buscar no portal</label>
+                <Input id="busca-topo" name="q" type="search" placeholder="Buscar no portal" icon={<Icon name="search" size="sm" />} />
+              </form>
+              <Button size="sm" href="/contatos"><Icon name="message-square" size="sm" /><span className="su-hide-sm">Fale conosco</span></Button>
+            </div>
           </div>
         </div>
-      </div>
-      <nav className="su-nav" aria-label="Menu principal">
+      </header>
+      <nav className={`su-nav${scrolled ? ' is-scrolled' : ''}`} aria-label="Menu principal">
         <div className="su-container">
           <ul className="su-nav__list">
             {NAV.map((item) => (
@@ -85,6 +96,6 @@ export function Header({ prefeituraUrl, ombudsmanUrl }: { prefeituraUrl: string;
           </ul>
         </div>
       </Drawer>
-    </header>
+    </>
   );
 }
