@@ -66,7 +66,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <Media src={imageSrc(u.photoId, 960)} alt={photo?.alt ?? `Foto da unidade ${u.name}`} />
           <Card>
             <h2 style={{ font: 'var(--text-h4)', marginBottom: 'var(--space-2)' }}>Localização</h2>
-            {hasVerifiedCoords ? <Button fullWidth variant="secondary" href={`/unidades/mapa?unidade=${u.slug}`}><Icon name="map" size="sm" />Ver no mapa</Button> : <PendingInfo label="Localização no mapa pendente de confirmação oficial" />}
+            <Button fullWidth variant="secondary" href={`/unidades/mapa?unidade=${u.slug}`}><Icon name="map" size="sm" />Ver no mapa de Ubatuba</Button>
           </Card>
           <Button variant="tertiary" href="/unidades"><Icon name="arrow-left" size="sm" />Todas as unidades</Button>
         </aside>

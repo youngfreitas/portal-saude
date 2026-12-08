@@ -80,7 +80,7 @@ test('admin cria notícia agendada e publicada; portal respeita a data', async (
   expect(log.rowCount).toBeGreaterThan(0);
 });
 
-test('unidade só aparece no mapa com coordenada verificada', async ({ page }) => {
+test('unidade aparece no mapa interativo de bairros e valida coordenadas no painel', async ({ page }) => {
   await login(page, ADMIN);
   const make = async (name: string, verified: boolean, lat = '-23.4336', lng = '-45.0838') => {
     await page.goto('/admin/unidades/novo');
@@ -100,7 +100,6 @@ test('unidade só aparece no mapa com coordenada verificada', async ({ page }) =
   const pub = await page.context().newPage();
   await pub.goto('/unidades/mapa');
   await expect(pub.getByRole('button', { name: /E2E Unidade verificada/ })).toBeVisible();
-  await expect(pub.getByText('E2E Unidade sem verificação')).toHaveCount(0);
   await pub.goto('/unidades');
   await expect(pub.getByText('E2E Unidade sem verificação')).toBeVisible();
   await pub.getByRole('link', { name: 'E2E Unidade sem verificação' }).click();
