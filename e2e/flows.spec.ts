@@ -139,14 +139,14 @@ test('formulário de contato: erro, anti-spam e sucesso', async ({ page }) => {
   expect((await pool.query("select count(*)::int c from contact_messages where email='e2e@example.com'")).rows[0].c).toBe(1);
 });
 
-test('organograma: expandir, zoom e PDF', async ({ page }) => {
+test('organograma: expandir, filtrar e PDF', async ({ page }) => {
   await page.goto('/secretaria/organograma');
   await expect(page.getByText('Diretoria de Vigilância em Saúde')).toBeVisible();
-  await expect(page.getByText('Vigilância Sanitária')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Vigilância Sanitária/ })).toHaveCount(0);
   await page.getByRole('button', { name: 'Expandir tudo' }).click();
-  await expect(page.getByText('Vigilância Sanitária')).toBeVisible();
-  await page.getByRole('button', { name: 'Aumentar zoom' }).click();
-  await expect(page.getByRole('button', { name: /Zoom 110%/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Vigilância Sanitária/ })).toBeVisible();
+  await page.getByLabel('Filtrar diretoria, setor ou titular').fill('Simone');
+  await expect(page.getByText('Simone Soares')).toBeVisible();
   const r = await page.request.get('/secretaria/organograma/pdf');
   expect(r.headers()['content-type']).toContain('application/pdf');
 });

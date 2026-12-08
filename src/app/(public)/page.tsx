@@ -50,15 +50,15 @@ export default async function Home() {
             <div className="su-hero__metrics" aria-label="Destaques da rede municipal">
               <div className="su-hero__metric">
                 <span className="su-hero__metric-icon" aria-hidden="true"><Icon name="building-2" size="sm" /></span>
-                <span><strong>{nUnits > 0 ? `${nUnits} unidades` : 'Rede municipal'}</strong><small>UBSs, UPA, CAPS e especialidades</small></span>
+                <span className="su-hero__metric-body"><strong>{nUnits > 0 ? `${nUnits} unidades` : 'Rede municipal'}</strong><small>UBSs, UPA, CAPS e especialidades</small></span>
               </div>
               <div className="su-hero__metric">
                 <span className="su-hero__metric-icon" aria-hidden="true"><Icon name="clock" size="sm" /></span>
-                <span><strong>Urgência 24h</strong><small>UPA Maranduba · SAMU 192 · Santa Casa</small></span>
+                <span className="su-hero__metric-body"><strong>Urgência 24h</strong><small>UPA Maranduba · SAMU 192 · Santa Casa</small></span>
               </div>
               <div className="su-hero__metric">
                 <span className="su-hero__metric-icon" aria-hidden="true"><Icon name="shield-check" size="sm" /></span>
-                <span><strong>100% SUS</strong><small>Atendimento público e gratuito</small></span>
+                <span className="su-hero__metric-body"><strong>100% SUS</strong><small>Atendimento público e gratuito</small></span>
               </div>
             </div>
           </div>
