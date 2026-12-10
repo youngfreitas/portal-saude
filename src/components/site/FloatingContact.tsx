@@ -116,14 +116,14 @@ export function FloatingContact({
         className="su-fchat__fab"
         aria-expanded={open}
         aria-controls={panelId}
+        title={open ? 'Fechar canais de contato' : 'Fale conosco'}
         aria-label={open ? 'Fechar canais de contato' : 'Fale conosco — abrir canais de contato'}
         onClick={() => setOpen((v) => !v)}
       >
         <span className="su-fchat__pulse" aria-hidden="true" />
         <span className="su-fchat__icon" aria-hidden="true">
-          <Icon name={open ? 'x' : 'message-square'} size="md" />
+          <Icon name={open ? 'x' : 'message-square'} size="lg" />
         </span>
-        <span className="su-fchat__label">Fale conosco</span>
         <span className="su-fchat__dot" aria-hidden="true" />
       </button>
     </div>
