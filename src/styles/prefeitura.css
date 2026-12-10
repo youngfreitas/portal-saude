@@ -844,11 +844,12 @@ a.su-tag:hover,button.su-tag:hover{border-color:#185fa5;color:#0b3d6b;transform:
 .umap-poly.has-units:hover,.umap-poly.has-units.is-hover{fill:#8ec0ea}
 .umap-poly.is-active{fill:#4e95d6!important;stroke:#0b3d6b}
 
+.umap-svg :focus,.umap-svg :focus-visible{outline:none!important;box-shadow:none!important}
 .umap-cluster{cursor:pointer;transition:opacity .18s ease}
-.umap-cluster:hover circle:nth-child(2){filter:brightness(1.12)}
-.umap-cluster:focus-visible{outline:none}
+.umap-cluster:hover circle:nth-child(3){filter:brightness(1.12)}
 .umap-pin{cursor:pointer}
-.umap-pin:focus-visible{outline:none}
+.umap-focus-ring{opacity:0;pointer-events:none;transition:opacity .15s ease}
+.umap-pin:focus-visible .umap-focus-ring,.umap-cluster:focus-visible .umap-focus-ring{opacity:1}
 .umap-pin__pulse{animation:umap-pulse 1.8s ease-out infinite}
 @keyframes umap-pulse{
   0%{opacity:.45}

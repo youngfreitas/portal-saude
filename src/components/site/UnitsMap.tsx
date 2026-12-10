@@ -579,6 +579,7 @@ export function UnitsMap({
                           }
                         }}
                       >
+                        <circle className="umap-focus-ring" r={clusterR * 1.55} fill="none" stroke="#0b3d6b" strokeWidth={strokeW * 1.35} strokeDasharray={`${strokeW * 2.4} ${strokeW * 1.6}`} />
                         <circle r={clusterR * 1.28} fill={badgeColor} opacity="0.2" />
                         <circle r={clusterR} fill={badgeColor} stroke="#ffffff" strokeWidth={strokeW * 1.6} filter="url(#umap-shadow)" />
                         <text
@@ -641,6 +642,7 @@ export function UnitsMap({
                               }
                             }}
                           >
+                            <circle className="umap-focus-ring" r={r * 1.75} fill="none" stroke="#0b3d6b" strokeWidth={strokeW * 1.35} strokeDasharray={`${strokeW * 2.4} ${strokeW * 1.6}`} />
                             {isSel && (
                               <>
                                 <circle className="umap-pin__pulse" r={r * 2.2} fill={c} opacity="0.28" />
