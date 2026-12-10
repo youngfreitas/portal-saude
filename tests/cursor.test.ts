@@ -77,9 +77,9 @@ describe('Cursor de vacina — regras CSS e integração no portal público', ()
     expect(publicLayout).toContain('data-site="public"');
   });
 
-  it('ConsentGate não fixa cursor: pointer inline no botão de preferências de cookies', () => {
+  it('ConsentGate não fixa cursor: pointer inline e não sobrescreve className customizado como su-btn', () => {
     const consentGate = fs.readFileSync(consentGatePath, 'utf8');
     expect(consentGate).not.toContain("cursor: 'pointer'");
-    expect(consentGate).toContain('su-cookie-prefs');
+    expect(consentGate).toContain("className={className || 'su-cookie-prefs'}");
   });
 });

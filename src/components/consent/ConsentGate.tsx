@@ -28,7 +28,7 @@ export function CookiePrefsButton({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      className={className ? `su-cookie-prefs ${className}` : 'su-cookie-prefs'}
+      className={className || 'su-cookie-prefs'}
       onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
     >
       Preferências de cookies
