@@ -1,0 +1,159 @@
+/* Cursor temático de vacina (seringa) — somente desktop com ponteiro fino no portal público */
+.su-cookie-prefs {
+  all: unset;
+  cursor: pointer;
+  font: var(--text-caption);
+  padding: 4px 0;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --su-cursor-default: url('/assets/cursor/syringe-default.svg') 2 2, auto;
+    --su-cursor-pointer: url('/assets/cursor/syringe-pointer.svg') 2 2, pointer;
+    --su-cursor-inject: url('/assets/cursor/syringe-inject.svg') 2 2, pointer;
+  }
+
+  /* Base do portal público (mantém /admin com cursor nativo) */
+  html:has(main[data-site="public"]),
+  html:has(main[data-site="public"]) body,
+  html:has(main[data-site="public"]) .su-tag {
+    cursor: var(--su-cursor-default);
+  }
+
+  /* Elementos clicáveis e interativos */
+  html:has(main[data-site="public"]) :is(
+    a,
+    button,
+    summary,
+    select,
+    label[for],
+    [role="button"],
+    [role="tab"],
+    [role="menuitem"],
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    input[type="checkbox"],
+    input[type="radio"],
+    input[type="file"],
+    .su-btn,
+    .su-tab,
+    .su-select,
+    .su-check,
+    .su-radio,
+    .su-switch,
+    .su-cookie__link,
+    .su-cookie-prefs,
+    .su-nav__link,
+    .su-alert__close,
+    .umap-poly.has-units,
+    .umap-cluster,
+    .umap-pin,
+    .tp-bar-group
+  ) {
+    cursor: var(--su-cursor-pointer);
+  }
+
+  /* Estado de clique / injeção (:active) */
+  html:has(main[data-site="public"]):active,
+  html:has(main[data-site="public"]) body:active,
+  html:has(main[data-site="public"]) .su-tag:active,
+  html:has(main[data-site="public"]) :is(
+    a,
+    button,
+    summary,
+    select,
+    label[for],
+    [role="button"],
+    [role="tab"],
+    [role="menuitem"],
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    input[type="checkbox"],
+    input[type="radio"],
+    input[type="file"],
+    .su-btn,
+    .su-tab,
+    .su-select,
+    .su-check,
+    .su-radio,
+    .su-switch,
+    .su-cookie__link,
+    .su-cookie-prefs,
+    .su-nav__link,
+    .su-alert__close,
+    .umap-poly.has-units,
+    .umap-cluster,
+    .umap-pin,
+    .tp-bar-group
+  ):active {
+    cursor: var(--su-cursor-inject);
+  }
+
+  /* Preserva cursor de texto em campos editáveis (inclusive durante seleção/:active) */
+  html:has(main[data-site="public"]) :is(
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="password"],
+    input[type="number"],
+    input:not([type]),
+    textarea,
+    [contenteditable="true"]
+  ),
+  html:has(main[data-site="public"]) :is(
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="password"],
+    input[type="number"],
+    input:not([type]),
+    textarea,
+    [contenteditable="true"]
+  ):active {
+    cursor: text;
+  }
+
+  /* Preserva arraste no mapa de unidades */
+  html:has(main[data-site="public"]) .umap-stage,
+  html:has(main[data-site="public"]) .umap-stage:active {
+    cursor: grab;
+  }
+
+  html:has(main[data-site="public"]) .umap-stage.is-panning,
+  html:has(main[data-site="public"]) .umap-stage.is-panning:active {
+    cursor: grabbing;
+  }
+
+  /* Preserva cursor de bloqueio em controles desabilitados (hover e :active) */
+  html:has(main[data-site="public"]) :is(
+    :disabled,
+    [aria-disabled="true"],
+    .su-btn:disabled,
+    .su-btn[aria-disabled="true"],
+    .su-page[aria-disabled="true"],
+    .su-gotinha__send:disabled,
+    .su-check input:disabled ~ *,
+    .su-switch input:disabled ~ *,
+    .su-radio input:disabled ~ *
+  ),
+  html:has(main[data-site="public"]) :is(
+    :disabled,
+    [aria-disabled="true"],
+    .su-btn:disabled,
+    .su-btn[aria-disabled="true"],
+    .su-page[aria-disabled="true"],
+    .su-gotinha__send:disabled,
+    .su-check input:disabled ~ *,
+    .su-switch input:disabled ~ *,
+    .su-radio input:disabled ~ *
+  ):active {
+    cursor: not-allowed;
+  }
+}

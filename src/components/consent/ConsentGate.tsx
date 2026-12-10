@@ -26,8 +26,11 @@ export function ConsentGate({ children, what = 'conteúdo externo', href }: { ch
 
 export function CookiePrefsButton({ className }: { className?: string }) {
   return (
-    <button type="button" className={className} onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
-      style={{ all: 'unset', cursor: 'pointer', font: 'var(--text-caption)', padding: '4px 0', textDecoration: 'none' }}>
+    <button
+      type="button"
+      className={className ? `su-cookie-prefs ${className}` : 'su-cookie-prefs'}
+      onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
+    >
       Preferências de cookies
     </button>
   );

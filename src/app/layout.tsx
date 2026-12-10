@@ -13,6 +13,7 @@ import '@/styles/components.css';
 import '@/styles/site.css';
 import '@/styles/prefeitura.css';
 import '@/styles/admin.css';
+import '@/styles/cursor.css';
 
 const SITE_URL = process.env.SITE_URL ?? 'http://localhost:3000';
 
