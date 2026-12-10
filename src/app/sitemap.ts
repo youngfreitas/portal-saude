@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     db.select({ slug: services.slug, d: services.updatedAt }).from(services).where(eq(services.active, true)),
     db.select({ slug: campaigns.slug, d: campaigns.updatedAt }).from(campaigns).where(eq(campaigns.published, true)),
   ]);
-  const fixed = ['', '/secretaria', '/secretaria/organograma', '/secretaria/chefias', '/unidades', '/unidades/mapa', '/servicos', '/servicos/vacinacao', '/servicos/tratamentos', '/noticias', '/campanhas', '/redes-sociais', '/contatos', '/acessibilidade', '/privacidade', '/termos-de-uso', '/cookies'];
+  const fixed = ['', '/secretaria', '/secretaria/organograma', '/secretaria/chefias', '/unidades', '/unidades/mapa', '/servicos', '/servicos/vacinacao', '/servicos/tratamentos', '/noticias', '/campanhas', '/transparencia', '/redes-sociais', '/contatos', '/acessibilidade', '/privacidade', '/termos-de-uso', '/cookies'];
   return [
     ...fixed.map((path) => ({ url: SITE + path })),
     ...p.map((x) => ({ url: `${SITE}/noticias/${x.slug}`, lastModified: x.d })),

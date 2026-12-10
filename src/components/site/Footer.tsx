@@ -26,6 +26,7 @@ export function Footer({ s, socials }: { s: Settings; socials: { network: string
             <li><Link href="/servicos/vacinacao">Vacinação</Link></li>
             <li><Link href="/noticias">Notícias e comunicados</Link></li>
             <li><Link href="/campanhas">Campanhas</Link></li>
+            <li><Link href="/transparencia">Transparência da Saúde</Link></li>
           </ul>
         </div>
         <div>

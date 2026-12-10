@@ -162,7 +162,11 @@ export default async function Home() {
                 <h2 style={{ margin: 'var(--space-2) 0 var(--space-3)' }}>Conheça a estrutura da Secretaria de Saúde</h2>
                 <p style={{ margin: 0, maxWidth: '62ch' }}>{s.about_text || 'Veja como a Secretaria Municipal de Saúde está organizada, quais são seus departamentos e quem responde por cada área.'}</p>
               </div>
-              <div className="su-row"><Button href="/secretaria/organograma"><Icon name="network" size="sm" />Ver organograma</Button><Button variant="secondary" href="/secretaria">Sobre a Secretaria</Button></div>
+              <div className="su-row">
+                <Button href="/transparencia"><Icon name="chart-column" size="sm" />Transparência da Saúde</Button>
+                <Button variant="secondary" href="/secretaria/organograma"><Icon name="network" size="sm" />Organograma</Button>
+                <Button variant="secondary" href="/secretaria">Sobre a Secretaria</Button>
+              </div>
             </div>
           </Card>
         </Reveal>

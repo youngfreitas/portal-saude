@@ -27,5 +27,6 @@ export const NAV: NavItem[] = [
   },
   { label: 'Notícias e Comunicados', href: '/noticias' },
   { label: 'Campanhas', href: '/campanhas' },
+  { label: 'Transparência', href: '/transparencia' },
   { label: 'Contatos', href: '/contatos' },
 ];
