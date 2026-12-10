@@ -122,24 +122,48 @@ html[data-splash="1"]::after{
 .su-reveal--stagger.is-in .su-grid>*:nth-child(5){transition-delay:220ms}
 .su-reveal--stagger.is-in .su-grid>*:nth-child(6){transition-delay:270ms}
 
-/* ───── Faixa superior institucional ───── */
+/* ───── Faixa superior institucional (compacta e concisa) ───── */
 .su-topbar{
   background:linear-gradient(90deg,#072b4d 0%,#0b3d6b 65%,#0f4a7c 100%);
   border-bottom:1px solid rgba(255,255,255,.08);
+  font-size:11.5px;line-height:1.2;
 }
-.su-topbar a,.su-topbar button{transition:color .18s ease,opacity .18s ease}
+.su-topbar__in{min-height:30px;gap:12px;flex-wrap:nowrap}
+.su-topbar a,.su-topbar button{
+  padding:4px 2px;gap:5px;white-space:nowrap;
+  transition:color .18s ease,opacity .18s ease;
+}
+.su-topbar__tools{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.su-topbar__zoom{display:inline-flex;align-items:center;gap:6px}
+.su-topbar__zoom button{font-weight:700;padding:3px 4px;border-radius:4px}
+.su-topbar__zoom button:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.su-topbar__sep{width:1px;height:12px;background:rgba(255,255,255,.22);flex:none}
+.su-topbar__short{display:none}
 
 /* ───── Cabeçalho branco com brasão e identidade da Prefeitura ───── */
-.su-band{background:var(--white);border-bottom:1px solid var(--border-subtle)}
-.su-band__in{padding-block:var(--space-3)}
+.su-band{
+  background:rgba(255,255,255,.97);border-bottom:1px solid var(--border-subtle);
+  transition:box-shadow .24s var(--ease-spring);
+}
+.su-band__in{padding-block:10px}
 .su-brandmark{transition:transform .24s var(--ease-spring)}
 .su-brandmark:hover{transform:translateY(-1px)}
 .su-brandmark img{filter:drop-shadow(0 3px 8px rgba(11,61,107,.18));transition:transform .3s var(--ease-spring)}
 .su-brandmark:hover img{transform:scale(1.04)}
-.su-brandmark__over{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:var(--text-muted)}
-.su-brandmark__name{font-weight:800;letter-spacing:-.02em;color:#0b3d6b}
+.su-brandmark__over{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:600;color:var(--text-muted);line-height:1.15}
+.su-brandmark__name{font-weight:800;letter-spacing:-.02em;color:#0b3d6b;line-height:1.15}
 .su-band .su-input{background:#f2f5f9;border-color:transparent;border-radius:11px;transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease,width .25s var(--ease-spring)}
 .su-band .su-input:focus{background:var(--white);border-color:var(--border-focus);box-shadow:0 0 0 3px rgba(24,95,165,.16)}
+.su-band__menu{
+  display:none;align-items:center;gap:7px;padding:8px 13px;border-radius:11px;
+  border:1px solid #d2e1f0;background:#f4f8fc;color:#0b3d6b;
+  font-family:var(--font-display);font-size:13.5px;font-weight:800;cursor:pointer;
+  transition:background-color .18s ease,border-color .18s ease,transform .18s var(--ease-spring);
+}
+.su-band__menu .su-icon{background-color:currentColor}
+.su-band__menu:hover{background:#e7f1fb;border-color:#9fc0e2}
+.su-band__menu:active{transform:scale(.96)}
+.su-band__menu:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 
 /* ───── Menu principal sticky glass com sublinhado fluido e dropdown animado ───── */
 .su-nav{
@@ -153,6 +177,33 @@ html[data-splash="1"]::after{
 .su-nav.is-scrolled{
   background:rgba(255,255,255,.9);
   box-shadow:0 8px 26px rgba(11,61,107,.10);
+}
+@media (max-width:1024px){
+  .su-topbar__portal{display:none}
+  .su-topbar__in{justify-content:center;min-height:28px;padding-block:2px}
+  .su-topbar__tools{width:100%;justify-content:space-between;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .su-topbar__tools::-webkit-scrollbar{display:none}
+  .su-band{
+    position:sticky;top:0;z-index:30;
+    backdrop-filter:saturate(170%) blur(12px);
+    -webkit-backdrop-filter:saturate(170%) blur(12px);
+  }
+  .su-band.is-scrolled{box-shadow:0 8px 24px rgba(11,61,107,.10)}
+  .su-band__in{padding-block:8px;gap:10px}
+  .su-band__menu{display:inline-flex}
+  .su-nav{display:none}
+}
+@media (max-width:640px){
+  .su-topbar{font-size:11px}
+  .su-topbar__full{display:none}
+  .su-topbar__short{display:inline}
+  .su-topbar a,.su-topbar button{padding:3px 2px;gap:4px}
+  .su-topbar__tools{gap:4px}
+  .su-topbar__zoom{gap:3px}
+  .su-brandmark img{width:40px!important;height:40px!important}
+  .su-brandmark__over{font-size:11px!important}
+  .su-brandmark__name{font-size:15px!important}
+  .su-band__menu{padding:7px 11px;font-size:13px;gap:6px}
 }
 .su-nav__list{gap:var(--space-2)}
 .su-nav__link{
@@ -859,11 +910,184 @@ a.su-tag:hover,button.su-tag:hover{border-color:#185fa5;color:#0b3d6b;transform:
   .umap-hint{display:none}
 }
 
+/* ───── Capas de notícias e campanhas (desktop + mobile) ───── */
+.su-news .su-media{
+  width:168px;aspect-ratio:16 / 10;border-radius:var(--radius-md);overflow:hidden;
+  box-shadow:0 4px 14px rgba(11,61,107,.08);
+}
+.su-news .su-media img{transition:transform .42s var(--ease-spring)}
+.su-news:hover .su-media img{transform:scale(1.06)}
+.su-news__body{min-width:0;flex:1}
+
+.su-campaign-card__media{
+  position:relative;aspect-ratio:16 / 9;width:100%;overflow:hidden;
+  background:linear-gradient(135deg,#e6f1fa,#d2e5f5);
+}
+.su-campaign-card__media img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  transition:transform .45s var(--ease-spring);
+}
+.su-campaign-card:hover .su-campaign-card__media img{transform:scale(1.05)}
+.su-article-cover{box-shadow:0 12px 32px rgba(11,61,107,.12)}
+
+/* ───── Otimizações mobile (hero, cartões, espaçamentos) ───── */
+@media (max-width:640px){
+  .su-hero__in{padding-block:var(--space-6) var(--space-8);gap:var(--space-6)}
+  .su-hero h1{font-size:clamp(26px,7.2vw,34px);line-height:1.14;margin:var(--space-2) 0 var(--space-3)}
+  .su-hero .su-overline{font-size:11px;letter-spacing:.08em}
+  .su-hero__lead{font-size:15px;line-height:1.5}
+  .su-hero__cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:var(--space-5)}
+  .su-hero__cta .su-btn{width:100%;padding-inline:12px;font-size:13.5px;min-height:44px;justify-content:center}
+  .su-hero__metrics{margin-top:var(--space-5);padding-top:var(--space-4);gap:8px}
+  .su-hero__metric{padding:9px 11px;gap:10px;border-radius:12px}
+  .su-hero__metric-icon{width:32px;height:32px;border-radius:9px}
+  .su-hero__metric strong{font-size:13.5px}
+  .su-hero__metric small{font-size:11.5px}
+  .su-hero-card{padding:var(--space-4);gap:var(--space-3);border-radius:var(--radius-lg)}
+  .su-hero-card__badge{width:40px;height:40px;border-radius:11px}
+  .su-hero-card__head h2{font-size:17px}
+  .su-hero-card__head p{font-size:12.5px}
+  .su-hero-card__help{grid-template-columns:1fr 1fr;gap:8px}
+  .su-hero-card__sos{padding:9px 10px;gap:8px}
+  .su-hero-card__sos strong{font-size:14px}
+  .su-section{padding-block:var(--space-8)}
+  .su-news{padding:0;overflow:hidden;gap:0}
+  .su-news .su-media{width:100%;aspect-ratio:16 / 9;border-radius:0;box-shadow:none}
+  .su-news__body{padding:var(--space-4)}
+  .su-pagehead{padding-block:var(--space-6)}
+  .su-pagehead h1{font-size:clamp(24px,6.8vw,32px)}
+  .su-footer{margin-top:var(--space-10);padding-bottom:68px}
+}
+
+/* Mantém aviso de cookies acima dos botões flutuantes */
+.su-cookie{bottom:86px}
+@media (max-width:640px){.su-cookie{bottom:82px}}
+
+/* ───── Botão flutuante dinâmico de contato (canto inferior esquerdo) ───── */
+.su-fchat{
+  position:fixed;left:var(--space-5);bottom:var(--space-5);z-index:45;
+  display:flex;flex-direction:column;align-items:flex-start;gap:12px;
+  pointer-events:none;
+}
+.su-fchat__fab{
+  all:unset;box-sizing:border-box;position:relative;cursor:pointer;pointer-events:auto;
+  display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 18px 0 12px;
+  border-radius:999px;color:#ffffff;
+  background:linear-gradient(135deg,#0b3d6b 0%,#185fa5 58%,#1d9e75 100%);
+  box-shadow:0 12px 28px rgba(7,43,77,.32),0 2px 6px rgba(7,43,77,.18);
+  border:1px solid rgba(255,255,255,.22);
+  font-family:var(--font-display);font-size:14px;font-weight:800;letter-spacing:-.01em;
+  transition:transform .28s var(--ease-spring),box-shadow .28s var(--ease-spring),filter .2s ease;
+}
+.su-fchat__fab:hover{
+  transform:translateY(-3px) scale(1.03);
+  box-shadow:0 18px 36px rgba(7,43,77,.38),0 4px 10px rgba(29,158,117,.22);
+  filter:brightness(1.05);
+}
+.su-fchat__fab:active{transform:scale(.96)}
+.su-fchat__fab:focus-visible{outline:none;box-shadow:0 0 0 3px #ffffff,0 0 0 6px #185fa5}
+
+.su-fchat__pulse{
+  position:absolute;inset:-4px;border-radius:999px;pointer-events:none;
+  border:2px solid rgba(29,158,117,.55);opacity:0;
+}
+.su-fchat.is-ready:not(.is-open) .su-fchat__pulse{
+  animation:su-fchat-ring 3.2s cubic-bezier(.22,1,.36,1) infinite;
+}
+@keyframes su-fchat-ring{
+  0%{opacity:.65;transform:scale(.98)}
+  65%{opacity:0;transform:scale(1.16,1.35)}
+  100%{opacity:0;transform:scale(1.16,1.35)}
+}
+
+.su-fchat__icon{
+  width:32px;height:32px;border-radius:50%;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.18);color:#ffffff;
+  transition:transform .3s var(--ease-spring),background-color .2s ease;
+}
+.su-fchat__icon .su-icon{display:block;background-color:currentColor}
+.su-fchat.is-open .su-fchat__icon{transform:rotate(90deg);background:rgba(255,255,255,.26)}
+.su-fchat__label{white-space:nowrap}
+.su-fchat__dot{
+  width:8px;height:8px;border-radius:50%;background:#5ef2c0;
+  box-shadow:0 0 0 2px rgba(11,61,107,.45);flex:none;
+}
+.su-fchat.is-open .su-fchat__dot{display:none}
+
+.su-fchat__panel{
+  width:min(320px,calc(100vw - 28px));
+  background:rgba(255,255,255,.98);
+  border:1px solid #cfe0f1;border-radius:var(--radius-xl);
+  box-shadow:0 22px 52px rgba(7,43,77,.26),0 4px 12px rgba(7,43,77,.10);
+  overflow:hidden;transform-origin:bottom left;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(12px) scale(.94);
+  transition:opacity .24s var(--ease-spring),transform .28s var(--ease-spring),visibility .24s;
+}
+.su-fchat.is-open .su-fchat__panel{
+  opacity:1;visibility:visible;pointer-events:auto;transform:none;
+}
+.su-fchat__head{
+  display:flex;align-items:center;gap:10px;padding:14px 14px 12px;
+  background:linear-gradient(135deg,#072b4d 0%,#0b3d6b 55%,#185fa5 100%);
+  color:#ffffff;
+}
+.su-fchat__avatar{
+  width:36px;height:36px;border-radius:11px;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.18);color:#ffffff;
+}
+.su-fchat__avatar .su-icon{display:block;background-color:currentColor}
+.su-fchat__title{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.su-fchat__title strong{font-family:var(--font-display);font-size:15px;font-weight:800;line-height:1.2}
+.su-fchat__title small{font-size:11.5px;color:rgba(255,255,255,.82)}
+.su-fchat__close{
+  all:unset;box-sizing:border-box;width:30px;height:30px;border-radius:999px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.88);transition:background-color .16s ease,color .16s ease;
+}
+.su-fchat__close:hover{background:rgba(255,255,255,.18);color:#ffffff}
+.su-fchat__close .su-icon{display:block;background-color:currentColor}
+
+.su-fchat__links{display:flex;flex-direction:column;gap:6px;padding:12px}
+.su-fchat__item{
+  display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;
+  text-decoration:none;color:var(--text-body);background:#f7fafd;border:1px solid #e3eef8;
+  transition:border-color .18s ease,background-color .18s ease,transform .2s var(--ease-spring);
+}
+.su-fchat__item:hover{border-color:#9fc0e2;background:#edf5fd;transform:translateX(2px)}
+.su-fchat__item span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.su-fchat__item strong{font-family:var(--font-display);font-size:13.5px;font-weight:800;color:var(--text-strong);line-height:1.2}
+.su-fchat__item small{font-size:11.5px;color:var(--text-muted);line-height:1.25}
+.su-fchat__item-icon{
+  width:32px;height:32px;border-radius:9px;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#e4f0fb;color:#185fa5;
+}
+.su-fchat__item-icon .su-icon{display:block;background-color:currentColor}
+.su-fchat__item--primary{background:#0b3d6b;border-color:#0b3d6b;color:#ffffff}
+.su-fchat__item--primary:hover{background:#124d84;border-color:#124d84}
+.su-fchat__item--primary strong{color:#ffffff}
+.su-fchat__item--primary small{color:rgba(255,255,255,.82)}
+.su-fchat__item--primary .su-fchat__item-icon{background:rgba(255,255,255,.16);color:#ffffff}
+.su-fchat__item--primary>.su-icon{color:#ffffff;background-color:currentColor}
+.su-fchat__item--sos{background:#fff5f5;border-color:#f6d0d0}
+.su-fchat__item--sos:hover{background:#fee9e9;border-color:#e89b9b}
+.su-fchat__item--sos .su-fchat__item-icon{background:#fde2e2;color:#b91c1c}
+.su-fchat__item--sos strong{color:#991b1b}
+
+@media (max-width:640px){
+  .su-fchat{left:14px;bottom:16px}
+  .su-fchat__fab{height:48px;padding:0 14px 0 10px;gap:8px;font-size:13px}
+  .su-fchat__icon{width:30px;height:30px}
+}
+
 /* Respeito integral à preferência de movimento reduzido */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .su-splash,html[data-splash="1"]::after{display:none!important}
   .su-reveal,.su-reveal--stagger .su-grid>*{opacity:1!important;transform:none!important;transition:none!important}
-  .su-hero__orb,.su-hero__copy>*,.su-hero-card,.su-pagehead__in,.orgb-subs,.orgb-about__desc,.orgb-sub__desc,.umap-pin__pulse,.umap-hub{animation:none!important}
-  .orgb-card,.orgb-card__icon,.orgb-pill,.orgb-sub,.orgb-filter,.umap-region,.umap-list button,.umap-leg,.su-servicelink,.su-card--interactive,.su-nav__sub,.su-topbtn{transition:none!important}
+  .su-hero__orb,.su-hero__copy>*,.su-hero-card,.su-pagehead__in,.orgb-subs,.orgb-about__desc,.orgb-sub__desc,.umap-pin__pulse,.umap-hub,.su-fchat__pulse,.su-fchat__panel{animation:none!important}
+  .orgb-card,.orgb-card__icon,.orgb-pill,.orgb-sub,.orgb-filter,.umap-region,.umap-list button,.umap-leg,.su-fchat__fab,.su-fchat__icon,.su-fchat__item,.su-news .su-media img,.su-campaign-card__media img,.su-servicelink,.su-card--interactive,.su-nav__sub,.su-topbtn{transition:none!important}
 }

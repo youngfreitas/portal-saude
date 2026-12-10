@@ -23,12 +23,22 @@ export function A11yTools() {
   const set = (v: Prefs) => { setP(v); apply(v); try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} };
   return (
     <>
-      <Link href="/acessibilidade"><Icon name="accessibility" size="sm" />Acessibilidade</Link>
-      <span className="su-row" style={{ gap: 4 }} role="group" aria-label="Tamanho do texto">
+      <Link href="/acessibilidade" title="Acessibilidade">
+        <Icon name="accessibility" size={14} />
+        <span className="su-topbar__full">Acessibilidade</span>
+        <span className="su-topbar__short" aria-hidden="true">Acessib.</span>
+      </Link>
+      <span className="su-topbar__sep" aria-hidden="true" />
+      <span className="su-topbar__zoom" role="group" aria-label="Tamanho do texto">
         <button type="button" aria-label="A− diminuir texto" onClick={() => set({ ...p, scale: Math.max(0.85, +(p.scale - 0.1).toFixed(2)) })}>A−</button>
         <button type="button" aria-label="A+ aumentar texto" onClick={() => set({ ...p, scale: Math.min(1.4, +(p.scale + 0.1).toFixed(2)) })}>A+</button>
       </span>
-      <button type="button" aria-pressed={p.contrast} onClick={() => set({ ...p, contrast: !p.contrast })}><Icon name="contrast" size="sm" />Alto contraste</button>
+      <span className="su-topbar__sep" aria-hidden="true" />
+      <button type="button" aria-pressed={p.contrast} title="Alto contraste" onClick={() => set({ ...p, contrast: !p.contrast })}>
+        <Icon name="contrast" size={14} />
+        <span className="su-topbar__full">Alto contraste</span>
+        <span className="su-topbar__short" aria-hidden="true">Contraste</span>
+      </button>
     </>
   );
 }

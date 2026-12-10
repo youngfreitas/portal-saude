@@ -18,7 +18,7 @@ export function Header({ prefeituraUrl, ombudsmanUrl }: { prefeituraUrl: string;
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 110);
+    const onScroll = () => setScrolled(window.scrollY > 90);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -32,29 +32,43 @@ export function Header({ prefeituraUrl, ombudsmanUrl }: { prefeituraUrl: string;
   };
   return (
     <>
-      <header>
-        <div className="su-topbar">
-          <div className="su-container su-topbar__in">
-            <a href={prefeituraUrl || 'https://www.ubatuba.sp.gov.br'} target="_blank" rel="noopener noreferrer"><span className="su-topbar__label">Portal da Prefeitura Municipal de Ubatuba</span><span className="su-sr-only">(abre em nova aba)</span></a>
-            <div className="su-topbar__tools">
-              <A11yTools />
-              <Link href={ombudsmanUrl && /^https?:/.test(ombudsmanUrl) ? ombudsmanUrl : '/contatos#ouvidoria'}>Ouvidoria</Link>
-            </div>
+      <div className="su-topbar">
+        <div className="su-container su-topbar__in">
+          <a href={prefeituraUrl || 'https://www.ubatuba.sp.gov.br'} target="_blank" rel="noopener noreferrer" className="su-topbar__portal">
+            <span className="su-topbar__label">Portal da Prefeitura Municipal de Ubatuba</span>
+            <span className="su-sr-only">(abre em nova aba)</span>
+          </a>
+          <div className="su-topbar__tools">
+            <A11yTools />
+            <span className="su-topbar__sep" aria-hidden="true" />
+            <Link href={ombudsmanUrl && /^https?:/.test(ombudsmanUrl) ? ombudsmanUrl : '/contatos#ouvidoria'}>Ouvidoria</Link>
           </div>
         </div>
-        <div className="su-band">
-          <div className="su-container su-band__in">
-            <Brandmark size={56} href="/" />
-            <div className="su-band__actions">
-              <form role="search" onSubmit={search} className="su-search su-search--desktop">
-                <label htmlFor="busca-topo" className="su-sr-only">Buscar no portal</label>
-                <Input id="busca-topo" name="q" type="search" placeholder="Buscar no portal" icon={<Icon name="search" size="sm" />} />
-              </form>
-              <Button size="sm" href="/contatos"><Icon name="message-square" size="sm" /><span className="su-hide-sm">Fale conosco</span></Button>
-            </div>
+      </div>
+
+      <header className={`su-band${scrolled ? ' is-scrolled' : ''}`}>
+        <div className="su-container su-band__in">
+          <Brandmark size={52} href="/" />
+          <div className="su-band__actions">
+            <form role="search" onSubmit={search} className="su-search su-search--desktop">
+              <label htmlFor="busca-topo" className="su-sr-only">Buscar no portal</label>
+              <Input id="busca-topo" name="q" type="search" placeholder="Buscar no portal" icon={<Icon name="search" size="sm" />} />
+            </form>
+            <button
+              type="button"
+              className="su-band__menu"
+              onClick={() => setOpen(true)}
+              aria-expanded={open}
+              aria-haspopup="dialog"
+              aria-label="Abrir menu de navegação"
+            >
+              <Icon name="menu" size="sm" />
+              <span>Menu</span>
+            </button>
           </div>
         </div>
       </header>
+
       <nav className={`su-nav${scrolled ? ' is-scrolled' : ''}`} aria-label="Menu principal">
         <div className="su-container">
           <ul className="su-nav__list">
@@ -71,11 +85,9 @@ export function Header({ prefeituraUrl, ombudsmanUrl }: { prefeituraUrl: string;
               </li>
             ))}
           </ul>
-          <div className="su-nav__toggle">
-            <Button variant="tertiary" onClick={() => setOpen(true)} aria-expanded={open} aria-haspopup="dialog"><Icon name="menu" />Menu</Button>
-          </div>
         </div>
       </nav>
+
       <Drawer open={open} onClose={() => setOpen(false)} title="Menu">
         <form role="search" onSubmit={search} style={{ padding: 'var(--space-4)' }}>
           <label htmlFor="busca-mobile" className="su-sr-only">Buscar no portal</label>

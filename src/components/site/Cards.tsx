@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Badge, Button, Card, Icon, Media, PendingInfo } from '@/components/ds';
-import { imageSrc, imageSrcSet } from '@/lib/media';
+import { imageSrcSet } from '@/lib/media';
+import { campaignCoverSrc, postCoverSrc } from '@/lib/covers';
 import { formatDate, formatPeriod, telHref } from '@/lib/format';
 import { excerpt } from '@/lib/sanitize';
 import type { InferSelectModel } from 'drizzle-orm';
@@ -12,10 +13,11 @@ type Campaign = InferSelectModel<typeof campaigns>;
 
 export function PostCard({ post, showImage = true }: { post: Post; showImage?: boolean }) {
   const date = post.publishAt ?? post.createdAt;
+  const cover = postCoverSrc(post, 480);
   return (
     <Card as="article" interactive className="su-news">
-      {showImage && <Media src={imageSrc(post.coverId, 480)} srcSet={post.coverId ? imageSrcSet(post.coverId) : undefined} alt="" />}
-      <div>
+      {showImage && <Media src={cover} srcSet={post.coverId ? imageSrcSet(post.coverId) : undefined} alt="" />}
+      <div className="su-news__body">
         <div className="su-news__meta">
           <Badge tone={post.isNotice ? 'warning' : 'brand'}>{post.isNotice ? 'Comunicado' : post.category}</Badge>
           <span className="su-muted" style={{ fontSize: 'var(--fs-caption)' }}>{formatDate(date)}</span>
@@ -49,14 +51,12 @@ export function UnitCard({ unit, category, services = [] }: { unit: Unit; catego
 export function CampaignCard({ c }: { c: Campaign }) {
   const tone = c.status === 'ativa' ? 'success' : c.status === 'planejada' ? 'info' : 'neutral';
   const label = c.status === 'ativa' ? 'Em andamento' : c.status === 'planejada' ? 'Programada' : 'Encerrada';
+  const cover = campaignCoverSrc(c, 960);
   return (
-    <Card as="article" flush interactive>
-      <div style={{ height: 132, background: 'var(--gradient-pmu)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        {c.coverId
-          ? // eslint-disable-next-line @next/next/no-img-element
-            <img src={imageSrc(c.coverId, 960)!} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-          : // eslint-disable-next-line @next/next/no-img-element
-            <img src="/assets/brasao-ubatuba.png" alt="" style={{ height: 88, opacity: 0.92 }} />}
+    <Card as="article" flush interactive className="su-campaign-card">
+      <div className="su-campaign-card__media">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={cover} alt="" loading="lazy" />
       </div>
       <div className="su-card__body">
         <div className="su-row" style={{ marginBottom: 'var(--space-2)' }}>

@@ -8,6 +8,7 @@ import { PostCard } from '@/components/site/Cards';
 import { ConsentGate } from '@/components/consent/ConsentGate';
 import { formatDate } from '@/lib/format';
 import { imageSrc, imageSrcSet } from '@/lib/media';
+import { postCoverSrc } from '@/lib/covers';
 import { livePostsCondition } from '@/lib/publishing';
 import { excerpt, safeHttpUrl, sanitizeRichText, youtubeEmbedUrl } from '@/lib/sanitize';
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = await load(slug);
   if (!p) return { title: 'Publicação não encontrada' };
-  const img = p.coverId ? imageSrc(p.coverId, 1600)! : '/assets/pmu-social-default.jpeg';
+  const img = postCoverSrc(p, 1600);
   const desc = p.subtitle || excerpt(p.body, 160);
   return { title: p.title, description: desc, alternates: { canonical: `/noticias/${p.slug}` }, openGraph: { title: p.title, description: desc, type: 'article', images: [img], publishedTime: (p.publishAt ?? p.createdAt).toISOString() } };
 }
@@ -38,6 +39,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const related = await db.select().from(posts).where(and(livePostsCondition(), ne(posts.id, post.id), eq(posts.category, post.category))).orderBy(desc(posts.publishAt)).limit(2);
   const html = sanitizeRichText(post.body);
   const videos = post.videos.map((v) => ({ ...v, embed: youtubeEmbedUrl(v.url) })).filter((v) => v.embed);
+  const coverUrl = postCoverSrc(post, 1600);
 
   return (
     <div className="su-container" style={{ paddingTop: 'var(--space-6)' }}>
@@ -51,11 +53,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <h1>{post.title}</h1>
         {post.subtitle && <p style={{ fontSize: 'var(--fs-body-lg)', color: 'var(--text-muted)', marginTop: 'var(--space-2)' }}>{post.subtitle}</p>}
         {post.authorName && <p className="su-muted" style={{ fontSize: 'var(--fs-caption)' }}>Por {post.authorName}</p>}
-        {post.coverId && (
-          <div className="su-article-cover" style={{ marginTop: 'var(--space-6)' }}>
-            <Media src={imageSrc(post.coverId, 1600)} srcSet={imageSrcSet(post.coverId)} alt={cover?.alt ?? ''} ratio="wide" priority />
-          </div>
-        )}
+        <div className="su-article-cover" style={{ marginTop: 'var(--space-6)' }}>
+          <Media src={coverUrl} srcSet={post.coverId ? imageSrcSet(post.coverId) : undefined} alt={cover?.alt ?? post.title} ratio="wide" priority />
+        </div>
         <div className="su-prose" style={{ marginTop: 'var(--space-6)' }} dangerouslySetInnerHTML={{ __html: html }} />
 
         {gallery.length > 0 && (

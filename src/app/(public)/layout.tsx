@@ -9,6 +9,7 @@ import { CookieManager } from '@/components/consent/CookieManager';
 import { SplashScreen } from '@/components/site/SplashScreen';
 import { NavigationProgress } from '@/components/site/NavigationProgress';
 import { BackToTop } from '@/components/site/BackToTop';
+import { FloatingContact } from '@/components/site/FloatingContact';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,6 +24,7 @@ export default async function PublicLayout({ children }: { children: React.React
       <Header prefeituraUrl={s.prefeitura_url} ombudsmanUrl={s.ombudsman_url} />
       <main id="conteudo" tabIndex={-1}>{children}</main>
       <Footer s={s} socials={socials} />
+      <FloatingContact phone={s.main_phone} ombudsmanUrl={s.ombudsman_url} />
       <BackToTop />
       <CookieManager />
     </>
