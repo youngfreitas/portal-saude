@@ -1,7 +1,7 @@
 # Arquitetura
 
 - **App Router** com dois blocos: `src/app/(public)` (portal) e `src/app/admin` (painel; `admin/login` fora do shell, `admin/(panel)` autenticado). `middleware.ts` barra `/admin/*` sem cookie; a verificação real está em `requirePermission()`.
-- **Banco**: `src/db/schema.ts` (Drizzle) → migrações em `drizzle/`. Qualquer PostgreSQL via `DATABASE_URL` (inclusive Supabase).
+- **Banco**: `src/db/schema.ts` (Drizzle) → migrações em `drizzle/`. Qualquer PostgreSQL via `DATABASE_URL`. Em produção: PostgreSQL 16 no Coolify (VPS), com o app hospedado na Netlify.
 - **Autenticação**: senha com scrypt; sessão = token aleatório em cookie `httpOnly`/`SameSite=Lax` (`Secure` em produção), só o hash SHA-256 fica no banco, validade de 8 h; 5 falhas/15 min por e-mail+IP bloqueiam novas tentativas.
 - **Perfis** (`src/lib/permissions.ts`): Administrador (tudo, usuários, logs, configurações) · Gestor (todo o conteúdo, publica e exclui) · Editor (cria/edita notícias, campanhas e redes; só rascunho/revisão; não publica, despublica, agenda nem exclui) · Visualizador (leitura). Regras de publicação são reforçadas no servidor (`entity-actions.ts`).
 - **CMS genérico**: `src/lib/admin/entities.ts` descreve cada cadastro (campos, permissões); `[entity]` lista, `[entity]/[id]` edita, `entity-actions.ts` valida (zod/parse), sanitiza HTML, faz upload e registra log. Páginas próprias: usuários, logs, configurações, mensagens, mídia.
